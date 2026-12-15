@@ -4,7 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Usman Saheed — Kenbil Concepts</title>
-<meta name="description" content="Ines Calloway draws custom illustrated maps for books, hotels, festivals and city guides.">
+<meta name="description" content="Freelance website development, software engineering, graphic design, proofreading, translation, and document formatting by Usman Saheed.">
+<meta name="author" content="Usman Saheed">
+<meta name="theme-color" content="#e9eff0">
+<link rel="canonical" href="https://kenbil1119.github.io/Portfolio/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Usman Saheed — Kenbil Concepts">
+<meta property="og:description" content="Freelance website development, software engineering, graphic design, proofreading, translation, and document formatting.">
+<meta property="og:url" content="https://kenbil1119.github.io/Portfolio/">
+<meta property="og:site_name" content="Kenbil Concepts">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Usman Saheed — Kenbil Concepts">
+<meta name="twitter:description" content="Freelance development, design, and document services by Usman Saheed.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Kenbil Concepts","url":"https://kenbil1119.github.io/Portfolio/","description":"Freelance website development, software engineering, graphic design, proofreading, translation, and document formatting.","email":"kenbilconcept@gmail.com","founder":{"@type":"Person","name":"Usman Saheed","url":"https://www.linkedin.com/in/usman-saheed-07a8a7248"},"areaServed":"Worldwide","availableLanguage":["English"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
@@ -51,6 +67,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .pin{fill:var(--flag);stroke:var(--ink);stroke-width:2}
 .btn{display:inline-block;background:var(--flag);color:var(--on-flag);font-family:var(--display);font-weight:700;text-decoration:none;padding:.85rem 1.4rem;border-radius:.4rem;position:relative;z-index:1;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
+.btn:disabled{cursor:not-allowed;opacity:.65;transform:none}
 
 section{padding:4rem 0;border-top:1px solid var(--line)}
 section h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:2rem;letter-spacing:-.02em}
@@ -97,6 +114,21 @@ section h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:2rem;letter-spacing:
 .linkedin-link svg{width:1.1rem;height:1.1rem}
 
 .contact p{max-width:34rem;color:var(--muted);margin:0 0 1.5rem}
+.contact-layout{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr) minmax(15rem,.45fr);align-items:start}
+.contact-form{display:grid;gap:1.1rem}
+.contact-form label{display:grid;gap:.35rem;font-family:var(--display);font-weight:700;font-size:.95rem}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;border:1px solid var(--line);border-radius:.4rem;background:var(--paper);color:var(--ink);font:inherit;font-size:1rem;padding:.75rem .85rem}
+.contact-form textarea{min-height:8rem;resize:vertical}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--sea);outline:3px solid color-mix(in srgb,var(--flag) 55%,transparent);outline-offset:1px}
+.contact-form input:invalid:not(:placeholder-shown),.contact-form textarea:invalid:not(:placeholder-shown){border-color:#b33a3a}
+.contact-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.contact-form button{border:0;cursor:pointer;font:inherit}
+.contact-note{padding:1.25rem;border-left:3px solid var(--flag);background:color-mix(in srgb,var(--paper) 92%,var(--ink))}
+.contact-note p{margin:.25rem 0 1rem}
+.contact-note a{font-family:var(--display);font-weight:700;color:var(--sea)}
+#status{min-height:1.5em;margin:.25rem 0 0;font-family:var(--display);font-weight:700}
+#status.ok{color:var(--sea)}
+#status.err{color:#b33a3a}
 footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 
 /* one orchestrated moment: contour lines draw in on load */
@@ -109,6 +141,7 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);f
 @media (max-width:40rem){.topo{width:130%;right:-45%;opacity:.35}nav a:first-child{display:none}}
 @media (max-width:48rem){.gig-preview{grid-template-columns:1fr}.gig-preview img{min-height:0}}
 @media (max-width:30rem){.linkedin-preview{align-items:flex-start}.linkedin-avatar{flex-basis:3.5rem;width:3.5rem;height:3.5rem;font-size:1.1rem}}
+@media (max-width:48rem){.contact-layout{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -237,26 +270,33 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);f
       </article>
     </section>
 
-<section id="contact">
+  <section id="contact">
     <h2>Tell me about your project</h2>
-    <p class="lead">I reply within two working days.</p>
-    <!-- Replace YOUR_FORM_ID with the ID from your Formspree form (formspree.io) -->
-    <form id="contact-form" action="https://formspree.io/f/xpprrlly" method="POST">
-      <label>Name<input name="name" required autocomplete="name"></label>
-      
-      <label>Email<input type="email" name="email" required autocomplete="email"></label>
-      
-      <label>What do you need?
-        <select name="service">
-          <option>Website</option><option>Software (C, Java, Python)</option><option>Graphic design</option>
-          <option>Proofreading or formatting</option><option>Translation</option><option>Transcription</option><option>Something else</option>
-        </select></label>
-      
-        <label>Details<textarea name="message" required></textarea></label>
-      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div><button class="btn" type="submit">Send message</button></div>
-      <p id="status" role="status" aria-live="polite"></p>
-    </form>
+    <p class="lead">Share a few details about your project. I usually reply within two working days.</p>
+    <div class="contact-layout">
+      <form class="contact-form" id="contact-form" action="https://formspree.io/f/xpprrlly" method="POST">
+        <input type="hidden" name="_subject" value="New project inquiry from Kenbil Concepts">
+        <label>Name<input name="name" required autocomplete="name" placeholder="Your name"></label>
+        <label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label>What do you need?
+          <select name="service" required>
+            <option value="" selected disabled>Select a service</option>
+            <option>Website development</option><option>Software development</option><option>Graphic design</option>
+            <option>Proofreading or formatting</option><option>Translation</option><option>Transcription</option><option>Something else</option>
+          </select>
+        </label>
+        <label>Project details<textarea name="message" required minlength="20" placeholder="Tell me about your goals, timeline, and any useful requirements."></textarea></label>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div><button class="btn" type="submit">Send inquiry</button></div>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+      <aside class="contact-note" aria-label="Other contact options">
+        <h3>Prefer email?</h3>
+        <p>Send your project details directly to:</p>
+        <a href="mailto:kenbilconcept@gmail.com">kenbilconcept@gmail.com</a>
+        <p>Include your deadline and budget if you have them.</p>
+      </aside>
+    </div>
   </section>
 </main>
 
@@ -267,19 +307,21 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);f
 (function(){
   var form=document.getElementById('contact-form'), status=document.getElementById('status');
   var EMAIL='kenbilconcept@gmail.com';
+  var submitButton=form.querySelector('button[type="submit"]');
   function say(msg,cls){status.textContent=msg;status.className=cls||''}
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    if(form.action.indexOf('YOUR_FORM_ID')>-1){
-      say('The form isn’t connected yet. For now, email '+EMAIL+'.','err');return;
-    }
-    say('Sending…');
+    if(!form.checkValidity()){form.reportValidity();return;}
+    submitButton.disabled=true;
+    submitButton.textContent='Sending…';
+    say('Sending your inquiry…');
     fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}})
       .then(function(r){
         if(r.ok){say('Thank you! Your message was sent. I’ll reply soon.','ok');form.reset()}
         else{say('Something went wrong. Please email '+EMAIL+' instead.','err')}
       })
-      .catch(function(){say('Couldn’t send. Please email '+EMAIL+' instead.','err')});
+      .catch(function(){say('Couldn’t send. Please email '+EMAIL+' instead.','err')})
+      .finally(function(){submitButton.disabled=false;submitButton.textContent='Send inquiry'});
   });
 
   var repoStatus=document.getElementById('repo-status');
