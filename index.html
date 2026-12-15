@@ -136,16 +136,48 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);f
       </div>
     </section>
 
-    <section id="contact" class="contact">
-      <h2>Book a slot</h2>
-      <p>Tell me about your business or ideas, what you need, what it’s for and when you need it. I reply within two working days.</p>
-      <a class="btn" href="mailto:kenbilconcepts@gmail.com?subject=Business%20project">Email Usman-Saheed</a>
-      <p>Or</p>
-      <a class="btn" href="https://wa.me/2349077730903/?text=Hello,+I+need+a+service+from+KC" target="_blank">Send WhatsApp messages</a>
-    </section>
-  </main>
+<section id="contact">
+    <h2>Tell me about your project</h2>
+    <p class="lead">I reply within two working days.</p>
+    <!-- Replace YOUR_FORM_ID with the ID from your Formspree form (formspree.io) -->
+    <form id="contact-form" action="https://formspree.io/f/xpprrlly" method="POST">
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>What do you need?
+        <select name="service">
+          <option>Website</option><option>Software (C, Java, Python)</option><option>Graphic design</option>
+          <option>Proofreading or formatting</option><option>Translation</option><option>Transcription</option><option>Something else</option>
+        </select></label>
+      <label>Details<textarea name="message" required></textarea></label>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div><button class="btn" type="submit">Send message</button></div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
 
-  <footer>© 2026 Kenbil Concepts. Lagos, Nigeria.</footer>
+<footer>© 2026 Kenbil Concepts. Websites, software and language services.</footer>
 </div>
+
+<script>
+(function(){
+  var form=document.getElementById('contact-form'), status=document.getElementById('status');
+  var EMAIL='kenbilconcept@gmail.com';
+  function say(msg,cls){status.textContent=msg;status.className=cls||''}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(form.action.indexOf('YOUR_FORM_ID')>-1){
+      say('The form isn’t connected yet. For now, email '+EMAIL+'.','err');return;
+    }
+    say('Sending…');
+    fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}})
+      .then(function(r){
+        if(r.ok){say('Thank you! Your message was sent. I’ll reply soon.','ok');form.reset()}
+        else{say('Something went wrong. Please email '+EMAIL+' instead.','err')}
+      })
+      .catch(function(){say('Couldn’t send. Please email '+EMAIL+' instead.','err')});
+  });
+})();
+</script>
 </body>
 </html>
