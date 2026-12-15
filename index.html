@@ -1,110 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Kenbil Concepts</title>
-		<style>
-* {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Usman Saheed — Kenbil Concepts</title>
+<meta name="description" content="Ines Calloway draws custom illustrated maps for books, hotels, festivals and city guides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#e9eff0; --ink:#14283a; --muted:#4b6070; --line:#b9c8cc;
+  --sea:#2f6b5e; --flag:#e3b23c; --on-flag:#14283a;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
 }
-    body
-	    {
-	    font-family: Arial, sans-serif;
-	    line-height: 1.6;
-    }
-    .hero {
-	    background-color: #00ab41;
-	    color: white;
-	    padding: 60px 20px;
-	    text-align: center;
-    }
-    .hero h1 {
-	    font-size: 2.5em;
-    }
-    .hero p {
-	    margin: 20px 0;
-    }
-    .cta-button {
-	    background-color: #ffffff;
-	    color: #4a90e2;
-	    border: none;
-	    padding: 15px 30px;
-	    font-size: 1em;
-	    border-radius: 5px;
-	    cursor: pointer;
-    }
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1c27; --ink:#e6eef0; --muted:#9fb3bd; --line:#2a3d4b;
+    --sea:#6fc2ad; --flag:#e3b23c; --on-flag:#14283a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1c27; --ink:#e6eef0; --muted:#9fb3bd; --line:#2a3d4b;
+  --sea:#6fc2ad; --flag:#e3b23c; --on-flag:#14283a; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.125rem;line-height:1.65}
+img,svg{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--flag);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0}
 
-    .features {
-	    display: flex;
-	    flex-wrap: wrap;
-	    justify-content: space-around;
-	    padding: 40px 20px;
-	    background-color: #f5f5f5;
-    }
-    .feature {
-	    background-color: white;
-	    border: 1px solid #ddd;
-	    border-radius: 8px;
-	    padding: 20px;
-	    margin: 10px;
-	    width: 300px;
-	    text-align: center;
-    }
-    .feature img {
-	    width: 50px;
-	    height: 50px;
-    }
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
+.mark{font-family:var(--display);font-weight:800;text-decoration:none;font-size:1.1rem}
+nav a{font-family:var(--display);font-weight:500;text-decoration:none;margin-left:1.25rem;font-size:.98rem}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
 
-    footer
-	    {
-	    background-color: #333;
-	    color: white;
-	    text-align: center;
-	    padding: 20px;
-    }
+.hero{position:relative;padding:3rem 0 5rem;overflow:hidden}
+.hero h1{font-size:clamp(2.8rem,9vw,6.4rem);font-weight:800;letter-spacing:-.03em;max-width:12ch;position:relative;z-index:1}
+.hero p{max-width:34rem;margin:1.5rem 0 2rem;color:var(--muted);position:relative;z-index:1}
+.topo{position:absolute;right:-8%;top:0;width:78%;max-width:52rem;height:100%;color:var(--sea);opacity:.55;pointer-events:none}
+.topo ellipse{fill:none;stroke:currentColor;stroke-width:1.4}
+.pin{fill:var(--flag);stroke:var(--ink);stroke-width:2}
+.btn{display:inline-block;background:var(--flag);color:var(--on-flag);font-family:var(--display);font-weight:700;text-decoration:none;padding:.85rem 1.4rem;border-radius:.4rem;position:relative;z-index:1;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
 
-    @media (max-width: 768px)
-    {
-	    .features {
-		    flex-direction: column;
-		    align-items: center;
-	    }
-    }
-		</style>
-	</head>
-	<body>
-		<section class="hero">
-			<h1>Kenbil Concepts</h1>
-			<p>An Entrepreneur for Graphic and Web Design, E-commerce, and Code Freelancing.</p>
-			<a href="https://wa.me/2349077730903/?text=Hello,+I+need+a+service+from+KC" target="_blank"><button class="cta-button">Reach Us Today</button></a>
-		</section>
-		
-		<section class="features">
-			<div class="feature">
-				<img src="https://img.icons8.com/ios-filled/50/design.png" alt="Graphic Design Icon">
-				<h3>Graphic & Web Design</h3>
-				<p>We create visually striking graphics and modern websites tailored to your brand.</p>
-			</div>
+section{padding:4rem 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:2rem;letter-spacing:-.02em}
 
-			<div class="feature">
-				<img src="https://img.icons8.com/ios-filled/50/shopping-cart.png" alt="E-commerce Icon">
-				<h3>E-commerce Setup</h3>
-				<p>Launch your online store with our tailored e-commerce solutions and strategy.</p>
-			</div>
+.work{list-style:none;margin:0;padding:0}
+.work li{display:grid;grid-template-columns:1fr auto;gap:.25rem 1.5rem;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.work li:first-child{padding-top:0}
+.work h3{font-size:1.5rem;font-weight:700}
+.work .year{font-family:var(--display);color:var(--muted);align-self:start;padding-top:.3rem}
+.work p{grid-column:1/-1;margin:0;color:var(--muted);max-width:42rem}
 
-			<div class="feature">
-				<img src="https://img.icons8.com/ios-filled/50/source-code.png" alt="Coding Icon">
-				<h3>Code Freelancing</h3>
-				<p>Connect with our skilled developers ready to tackle any freelance coding project.</p>
-			</div>
-		</section>
+.rates{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.rates h3{font-size:1.3rem;margin-bottom:.4rem}
+.rates .price{font-family:var(--display);font-weight:800;font-size:1.9rem;color:var(--sea)}
+.rates p{margin:.4rem 0 0;color:var(--muted)}
 
-		<footer>
-			<p>Contact us: kenbilconcept@gmail.com | +234 907 7730 903</p>
-			<p>&copy; 2025 Kenbil Concepts. All rights reserved.</p>
-		</footer>
-	</body>
+.about{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.about p{margin:0 0 1rem;max-width:36rem}
+
+.contact p{max-width:34rem;color:var(--muted);margin:0 0 1.5rem}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+
+/* one orchestrated moment: contour lines draw in on load */
+.topo ellipse{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease-out forwards}
+.topo ellipse:nth-child(2){animation-delay:.15s}.topo ellipse:nth-child(3){animation-delay:.3s}
+.topo ellipse:nth-child(4){animation-delay:.45s}.topo ellipse:nth-child(5){animation-delay:.6s}
+.topo ellipse:nth-child(6){animation-delay:.75s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.topo ellipse{animation:none;stroke-dashoffset:0}.btn{transition:none}}
+@media (max-width:40rem){.topo{width:130%;right:-45%;opacity:.35}nav a:first-child{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#top">Kenbil Concepts</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a><a href="#rates">Rates</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <svg class="topo" viewBox="0 0 600 500" aria-hidden="true">
+        <ellipse cx="300" cy="250" rx="280" ry="190" transform="rotate(-14 300 250)"/>
+        <ellipse cx="290" cy="245" rx="225" ry="150" transform="rotate(-10 290 245)"/>
+        <ellipse cx="285" cy="240" rx="170" ry="112" transform="rotate(-6 285 240)"/>
+        <ellipse cx="282" cy="236" rx="120" ry="76" transform="rotate(-2 282 236)"/>
+        <ellipse cx="280" cy="232" rx="72" ry="44" transform="rotate(4 280 232)"/>
+        <ellipse cx="278" cy="230" rx="30" ry="18" transform="rotate(8 278 230)"/>
+        <circle class="pin" cx="278" cy="230" r="9"/>
+      </svg>
+      <h1>Scalable Digital Enterpreneur for Your Business.</h1>
+      <p>I’m Usman, a founder of Kenbil Concepts and an enthusiastic entrepreneur. Currently a freelancer.</p>
+      <a class="btn" href="#contact">Ask for my services</a>
+    </div>
+
+    <section id="work">
+      <h2>Recent Gigs</h2>
+      <ul class="work">
+        <li><h3>Online Shopping Cart Management Program</h3><span class="year">2026</span><p>Guest map of a 40-hectare estate in the Douro, printed on linen and framed in every room.</p></li>
+        <li><h3>Library System Management Program</h3><span class="year">2025</span><p>Endpaper map of a fictional fishing town, for a debut novel from Marlow &amp; Finch.</p></li>
+        <li><h3>Alfama Walks</h3><span class="year">2025</span><p>Twelve walking routes through Lisbon’s oldest district, drawn for a city-guide app.</p></li>
+        <li><h3>Salt Meadow Festival</h3><span class="year">2024</span><p>Site map and poster for a three-day music festival, designed to be read from ten metres away.</p></li>
+      </ul>
+    </section>
+
+    <section id="rates">
+      <h2>Rates</h2>
+      <div class="rates">
+        <div><h3>Single map</h3><div class="price">from €900</div><p>One illustrated map, two rounds of changes, print and web files.</p></div>
+        <div><h3>Map with routes</h3><div class="price">from €1,800</div><p>A larger map with labelled points and up to ten routes or zones.</p></div>
+        <div><h3>Book endpapers</h3><div class="price">from €1,400</div><p>Front and back spreads, drawn to your publisher’s trim size.</p></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <div class="about">
+        <div><p>I write programs using C, Java, and Python. I also design graphics and build functional websites for large and SME businesses, as well as organizations such as schools, hospitals, congregations, and more, including hotels, communities, and societies. I also offer basic gigs like Proofreading and document formatting, translation, and transcription.</p></div>
+        <div><p>My aim as a founder is to establish a large concept that fosters other people's business and ideas through programming, designing, and editing, which includes generating and editing videos. Therefore I seek your support</p></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Book a slot</h2>
+      <p>Tell me about your business or ideas, what you need, what it’s for and when you need it. I reply within two working days.</p>
+      <a class="btn" href="mailto:kenbilconcepts@gmail.com?subject=Map%20project">Email Usman-Saheed</a>
+    </section>
+  </main>
+
+  <footer>© 2026 Kenbil Concepts. Lagos, Nigeria.</footer>
+</div>
+</body>
 </html>
