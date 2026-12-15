@@ -55,12 +55,20 @@ nav a:hover{text-decoration:underline;text-underline-offset:4px}
 section{padding:4rem 0;border-top:1px solid var(--line)}
 section h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:2rem;letter-spacing:-.02em}
 
-.work{list-style:none;margin:0;padding:0}
-.work li{display:grid;grid-template-columns:1fr auto;gap:.25rem 1.5rem;padding:1.25rem 0;border-bottom:1px solid var(--line)}
-.work li:first-child{padding-top:0}
-.work h3{font-size:1.5rem;font-weight:700}
-.work .year{font-family:var(--display);color:var(--muted);align-self:start;padding-top:.3rem}
-.work p{grid-column:1/-1;margin:0;color:var(--muted);max-width:42rem}
+.section-intro{max-width:42rem;margin:-1rem 0 2rem;color:var(--muted)}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;list-style:none;margin:0;padding:0}
+.work li{min-width:0}
+.repo-card{display:flex;flex-direction:column;height:100%;padding:1.25rem;border:1px solid var(--line);border-radius:.65rem;text-decoration:none;background:color-mix(in srgb,var(--paper) 92%,var(--ink));transition:border-color .15s,transform .15s}
+.repo-card:hover{border-color:var(--sea);transform:translateY(-2px)}
+.repo-card h3{font-size:1.25rem;overflow-wrap:anywhere}
+.repo-card p{margin:.75rem 0 1.25rem;color:var(--muted);font-size:.95rem;line-height:1.5}
+.repo-meta{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-top:auto;font-family:var(--display);font-size:.78rem;color:var(--muted)}
+.repo-meta span{display:inline-flex;align-items:center;gap:.35rem}
+.repo-meta .language::before{content:"";width:.65rem;height:.65rem;border-radius:50%;background:var(--sea)}
+.repo-link{display:inline-flex;align-items:center;gap:.35rem;margin-top:1.25rem;font-family:var(--display);font-weight:700;font-size:.9rem;color:var(--sea)}
+.repo-link svg{width:1rem;height:1rem}
+.repo-status{min-height:1.5em;margin:0 0 1rem;color:var(--muted);font-size:.95rem}
+.repo-status.error{color:#b33a3a}
 
 .rates{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
 .rates h3{font-size:1.3rem;margin-bottom:.4rem}
@@ -110,12 +118,58 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);f
     </div>
 
     <section id="work">
-      <h2>Recent Gigs</h2>
+      <h2>Selected Work</h2>
+      <p class="section-intro">A selection of public projects from my GitHub. Repository details update automatically from GitHub.</p>
+      <p class="repo-status" id="repo-status" role="status" aria-live="polite">Loading repository details…</p>
       <ul class="work">
-        <li><h3>Online Shopping Cart Management Program</h3><span class="year">2026</span><p>Guest map of a 40-hectare estate in the Douro, printed on linen and framed in every room.</p></li>
-        <li><h3>Library System Management Program</h3><span class="year">2025</span><p>Endpaper map of a fictional fishing town, for a debut novel from Marlow &amp; Finch.</p></li>
-        <li><h3>Alfama Walks</h3><span class="year">2025</span><p>Twelve walking routes through Lisbon’s oldest district, drawn for a city-guide app.</p></li>
-        <li><h3>Salt Meadow Festival</h3><span class="year">2024</span><p>Site map and poster for a three-day music festival, designed to be read from ten metres away.</p></li>
+        <li>
+          <a class="repo-card" data-repo="UoPeople" href="https://github.com/Kenbil1119/UoPeople">
+            <h3>UoPeople</h3>
+            <p>University assignments, programs, and projects covering my software development studies.</p>
+            <div class="repo-meta"><span class="language">Java</span><span class="updated">Updated Dec 2026</span></div>
+            <span class="repo-link">View repository <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 5h5v5h-2V8.4l-8.3 8.3-1.4-1.4L15.6 7H14V5ZM5 5h6v2H7v10h10v-4h2v6H5V5Z"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="repo-card" data-repo="winmingle-higher_level_programming" href="https://github.com/Kenbil1119/winmingle-higher_level_programming">
+            <h3>Higher Level Programming</h3>
+            <p>Python projects and exercises from the WinMingle community training program.</p>
+            <div class="repo-meta"><span class="language">Python</span><span class="updated">Updated Nov 2026</span></div>
+            <span class="repo-link">View repository <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 5h5v5h-2V8.4l-8.3 8.3-1.4-1.4L15.6 7H14V5ZM5 5h6v2H7v10h10v-4h2v6H5V5Z"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="repo-card" data-repo="Java_programs" href="https://github.com/Kenbil1119/Java_programs">
+            <h3>Java Programs</h3>
+            <p>A collection of Java applications and programs exploring core language concepts.</p>
+            <div class="repo-meta"><span class="language">Java</span><span class="updated">Updated Nov 2026</span></div>
+            <span class="repo-link">View repository <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 5h5v5h-2V8.4l-8.3 8.3-1.4-1.4L15.6 7H14V5ZM5 5h6v2H7v10h10v-4h2v6H5V5Z"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="repo-card" data-repo="winmingle-low_level_programming" href="https://github.com/Kenbil1119/winmingle-low_level_programming">
+            <h3>Low Level Programming</h3>
+            <p>C files and coding exercises from the WinMingle software engineering program.</p>
+            <div class="repo-meta"><span class="language">C</span><span class="updated">Updated Aug 2026</span></div>
+            <span class="repo-link">View repository <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 5h5v5h-2V8.4l-8.3 8.3-1.4-1.4L15.6 7H14V5ZM5 5h6v2H7v10h10v-4h2v6H5V5Z"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="repo-card" data-repo="alx-low_level_programming" href="https://github.com/Kenbil1119/alx-low_level_programming">
+            <h3>ALX Low Level Programming</h3>
+            <p>Foundational C programming projects completed as a full-stack engineering student.</p>
+            <div class="repo-meta"><span class="language">C</span><span class="updated">Updated Apr 2025</span></div>
+            <span class="repo-link">View repository <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 5h5v5h-2V8.4l-8.3 8.3-1.4-1.4L15.6 7H14V5ZM5 5h6v2H7v10h10v-4h2v6H5V5Z"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="repo-card" data-repo="alx-higher_level_programming" href="https://github.com/Kenbil1119/alx-higher_level_programming">
+            <h3>ALX Higher Level Programming</h3>
+            <p>Python and higher-level programming projects from my ALX engineering coursework.</p>
+            <div class="repo-meta"><span class="language">Python</span><span class="updated">Updated Jun 2024</span></div>
+            <span class="repo-link">View repository <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 5h5v5h-2V8.4l-8.3 8.3-1.4-1.4L15.6 7H14V5ZM5 5h6v2H7v10h10v-4h2v6H5V5Z"/></svg></span>
+          </a>
+        </li>
       </ul>
     </section>
 
@@ -180,6 +234,35 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);f
       })
       .catch(function(){say('Couldn’t send. Please email '+EMAIL+' instead.','err')});
   });
+
+  var repoStatus=document.getElementById('repo-status');
+  var cards=document.querySelectorAll('[data-repo]');
+  var selected=new Set(Array.from(cards, function(card){return card.dataset.repo}));
+  var dateFormatter=new Intl.DateTimeFormat('en', {month:'short', year:'numeric'});
+
+  fetch('https://api.github.com/users/Kenbil1119/repos?per_page=100&sort=updated')
+    .then(function(response){
+      if(!response.ok){throw new Error('GitHub returned '+response.status);}
+      return response.json();
+    })
+    .then(function(repositories){
+      repositories.forEach(function(repository){
+        if(!selected.has(repository.name)){return;}
+        var card=document.querySelector('[data-repo="'+repository.name+'"]');
+        var description=card.querySelector('p');
+        var language=card.querySelector('.language');
+        var updated=card.querySelector('.updated');
+        if(repository.description){description.textContent=repository.description;}
+        if(repository.language){language.textContent=repository.language;}
+        updated.textContent='Updated '+dateFormatter.format(new Date(repository.pushed_at));
+        card.href=repository.html_url;
+      });
+      repoStatus.textContent='Showing '+cards.length+' selected public repositories.';
+    })
+    .catch(function(){
+      repoStatus.textContent='GitHub details are unavailable right now. The project links above still work.';
+      repoStatus.className='repo-status error';
+    });
 })();
 </script>
 </body>
